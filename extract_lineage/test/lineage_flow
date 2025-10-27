@@ -1,0 +1,14 @@
+digraph DataLineage {
+	rankdir=LR size="8,5"
+	test_CMD_Script [label="CMD Script:
+test_CMD_Script" color=lightblue shape=folder style=filled]
+	"db.sample" [label="Stored Procedure:
+db.sample" color=lightgoldenrod shape=box style=filled]
+	BUSINESS_OUTPUT_FILE [label="Output File:
+BUSINESS_OUTPUT_FILE" color=lightgreen shape=note style=filled]
+	accounts [label="Table:
+accounts" color=lightgray shape=cylinder style=filled]
+	"db.sample" -> accounts [label="reads from" dir=back]
+	test_CMD_Script -> "db.sample" [label=executes]
+	"db.sample" -> BUSINESS_OUTPUT_FILE [label="writes to"]
+}

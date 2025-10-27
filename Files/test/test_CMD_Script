@@ -1,0 +1,7 @@
+@echo off
+
+SET PROCEDURE1=business_stored_procedure
+SET Outfile=BUSINESS_OUTPUT_FILE
+rem ## create business file
+
+CALL RUNSQL.cmd "EXEC test.sql ;" BUSINESS_OUTPUT_FILE

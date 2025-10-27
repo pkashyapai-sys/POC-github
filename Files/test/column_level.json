@@ -1,0 +1,26 @@
+"column_lineage": [
+  {
+    "source_table": "accounts",
+    "source_column": "account_number",
+    "target_file": "BUSINESS_OUTPUT_FILE",
+    "target_column": "account_number"
+  },
+  {
+    "source_table": "accounts",
+    "source_column": "balance",
+    "target_file": "BUSINESS_OUTPUT_FILE",
+    "target_column": "balance"
+  },
+  {
+    "source_table": "accounts",
+    "source_column": "customer_name",
+    "target_file": "BUSINESS_OUTPUT_FILE",
+    "target_column": "customer_name"
+  },
+  {
+    "source_table": "accounts",
+    "source_column": "address",
+    "target_file": "BUSINESS_OUTPUT_FILE",
+    "target_column": "address"
+  }
+]

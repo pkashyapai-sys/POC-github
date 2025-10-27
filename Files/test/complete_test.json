@@ -1,0 +1,77 @@
+{
+  "input_tables": [
+    "accounts"
+  ],
+  "output_tables": [],
+  "intermediate_tables": [],
+  "columns": [
+    "account_number",
+    "balance",
+    "customer_name",
+    "address"
+  ],
+  "metadata": {
+    "cmd_script": "test_CMD_Script",
+    "stored_procedure_file": "test.sql",
+    "stored_procedure_name": "db.sample",
+    "output_file": "BUSINESS_OUTPUT_FILE"
+  },
+  "process_flow": [
+    {
+      "step": 1,
+      "type": "cmd_script",
+      "name": "test_CMD_Script",
+      "action": "executes stored procedure",
+      "calls": "db.sample",
+      "evidence": "CALL RUNSQL.cmd \"EXEC test.sql ;\" BUSINESS_OUTPUT_FILE"
+    },
+    {
+      "step": 2,
+      "type": "stored_procedure",
+      "name": "db.sample",
+      "action": "reads from source table and selects columns",
+      "reads_from": [
+        "accounts"
+      ],
+      "selected_columns": [
+        "account_number",
+        "balance",
+        "customer_name",
+        "address"
+      ],
+      "writes_to": []
+    },
+    {
+      "step": 3,
+      "type": "output_file",
+      "name": "BUSINESS_OUTPUT_FILE",
+      "action": "stores the exported result of the stored procedure (text file)"
+    }
+  ],
+  "column_lineage": [
+    {
+      "source_table": "accounts",
+      "source_column": "account_number",
+      "target_file": "BUSINESS_OUTPUT_FILE",
+      "target_column": "account_number"
+    },
+    {
+      "source_table": "accounts",
+      "source_column": "balance",
+      "target_file": "BUSINESS_OUTPUT_FILE",
+      "target_column": "balance"
+    },
+    {
+      "source_table": "accounts",
+      "source_column": "customer_name",
+      "target_file": "BUSINESS_OUTPUT_FILE",
+      "target_column": "customer_name"
+    },
+    {
+      "source_table": "accounts",
+      "source_column": "address",
+      "target_file": "BUSINESS_OUTPUT_FILE",
+      "target_column": "address"
+    }
+  ]
+}

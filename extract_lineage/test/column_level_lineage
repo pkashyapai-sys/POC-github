@@ -1,0 +1,26 @@
+digraph ColumnLevelLineage {
+	rankdir=LR size="10,6"
+	test_CMD_Script [label="CMD Script
+(test_CMD_Script)" color=lightblue shape=folder style=filled]
+	"db.sample" [label="Stored Procedure
+(db.sample)" color=lightgoldenrod shape=box style=filled]
+	BUSINESS_OUTPUT_FILE [label="Output File
+(BUSINESS_OUTPUT_FILE)" color=lightgreen shape=note style=filled]
+	accounts [label="Table
+(accounts)" color=lightgray shape=cylinder style=filled]
+	"db.sample" -> accounts [label="reads from" dir=back]
+	test_CMD_Script -> "db.sample" [label=executes]
+	"db.sample" -> BUSINESS_OUTPUT_FILE [label="writes to"]
+	"accounts.account_number" [label="accounts.account_number" color=white shape=ellipse style=filled]
+	"BUSINESS_OUTPUT_FILE.account_number" [label="BUSINESS_OUTPUT_FILE.account_number" color=white shape=ellipse style=filled]
+	"accounts.account_number" -> "BUSINESS_OUTPUT_FILE.account_number" [label="maps to" color=gray]
+	"accounts.balance" [label="accounts.balance" color=white shape=ellipse style=filled]
+	"BUSINESS_OUTPUT_FILE.balance" [label="BUSINESS_OUTPUT_FILE.balance" color=white shape=ellipse style=filled]
+	"accounts.balance" -> "BUSINESS_OUTPUT_FILE.balance" [label="maps to" color=gray]
+	"accounts.customer_name" [label="accounts.customer_name" color=white shape=ellipse style=filled]
+	"BUSINESS_OUTPUT_FILE.customer_name" [label="BUSINESS_OUTPUT_FILE.customer_name" color=white shape=ellipse style=filled]
+	"accounts.customer_name" -> "BUSINESS_OUTPUT_FILE.customer_name" [label="maps to" color=gray]
+	"accounts.address" [label="accounts.address" color=white shape=ellipse style=filled]
+	"BUSINESS_OUTPUT_FILE.address" [label="BUSINESS_OUTPUT_FILE.address" color=white shape=ellipse style=filled]
+	"accounts.address" -> "BUSINESS_OUTPUT_FILE.address" [label="maps to" color=gray]
+}
